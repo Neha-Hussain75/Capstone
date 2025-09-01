@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "241254792882",
+    "project_id": "sociallearningapp-8a34c",
+    "storage_bucket": "sociallearningapp-8a34c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:241254792882:android:a59d35d9070aaf77b953ab",
+        "android_client_info": {
+          "package_name": "com.example.sociallearningapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC8In784Gp9H4AV4tH9gUs1aU-nda1aP-4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
