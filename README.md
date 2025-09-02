@@ -122,17 +122,13 @@ A modern **Social Learning App** built with **Jetpack Compose, Firebase, and AdM
     </td>
     <td align="center">
       <img src="screenshots/7.jpg" alt="Quiz Question" width="300"/><br/>
-      <b>Quiz Q1</b>
+      <b>Quiz.1</b>
     </td>
   </tr>
   <tr>
     <td align="center">
       <img src="screenshots/8.jpg" alt="Quiz Question" width="300"/><br/>
-      <b>Quiz Q2</b>
-    </td>
-    <td align="center">
-      <img src="screenshots/9.jpg" alt="Quiz Question" width="300"/><br/>
-      <b>Quiz Q3</b>
+      <b>Quiz</b>
     </td>
   </tr>
 </table>
