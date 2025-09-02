@@ -56,33 +56,121 @@ A modern **Social Learning App** built with **Jetpack Compose, Firebase, and AdM
 ---
 
 ## 📸 Screenshots
-<img src="screenshots/Capture.PNG" alt="App Logo" width="120"/>
+<!-- App Logo -->
+<div align="center">
+  <img src="screenshots/Capture.PNG" alt="App Logo" width="120"/>
+  <p><b>App Logo</b></p>
+</div>
+
+---
 
 <!-- Splash Screen -->
-<img src="screenshots/0.jpg" alt="Splash Screen" width="300"/>
+<div>
+  <p><b>Splash Screen</b></p>
+  <img src="screenshots/0.jpg" alt="Splash Screen" width="300"/>
+</div>
+
+---
 
 <!-- Onboarding Screens -->
-<img src="screenshots/1.jpg" alt="Onboarding Welcome" width="300"/>
-<img src="screenshots/2.jpg" alt="Onboarding Features" width="300"/>
-<img src="screenshots/3.jpg" alt="Onboarding Privacy & Terms" width="300"/>
+<p><b>Onboarding Screens</b></p>
+<table>
+  <tr>
+    <td align="center">
+      <img src="screenshots/1.jpg" alt="Onboarding Welcome" width="300"/><br/>
+      <b>Welcome</b>
+    </td>
+    <td align="center">
+      <img src="screenshots/2.jpg" alt="Onboarding Features" width="300"/><br/>
+      <b>Features</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/3.jpg" alt="Onboarding Privacy & Terms" width="300"/><br/>
+      <b>Privacy & Terms</b>
+    </td>
+  </tr>
+</table>
+
+---
 
 <!-- Auth Screens -->
-<img src="screenshots/4.jpg" alt="Login Screen" width="300"/>
-<img src="screenshots/5.jpg" alt="Register Screen" width="300"/>
+<p><b>Authentication</b></p>
+<table>
+  <tr>
+    <td align="center">
+      <img src="screenshots/4.jpg" alt="Login Screen" width="300"/><br/>
+      <b>Login</b>
+    </td>
+    <td align="center">
+      <img src="screenshots/5.jpg" alt="Register Screen" width="300"/><br/>
+      <b>Register</b>
+    </td>
+  </tr>
+</table>
+
+---
 
 <!-- Home + Quiz -->
-<img src="screenshots/6.jpg" alt="Home Screen (Tabs)" width="300"/>
-<img src="screenshots/7.jpg" alt="Quiz Question" width="300"/>
-<img src="screenshots/8.jpg" alt="Quiz Question" width="300"/>
-<img src="screenshots/9.jpg" alt="Quiz Question" width="300"/>
+<p><b>Home & Quiz</b></p>
+<table>
+  <tr>
+    <td align="center">
+      <img src="screenshots/6.jpg" alt="Home Screen (Tabs)" width="300"/><br/>
+      <b>Home</b>
+    </td>
+    <td align="center">
+      <img src="screenshots/7.jpg" alt="Quiz Question" width="300"/><br/>
+      <b>Quiz Q1</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="screenshots/8.jpg" alt="Quiz Question" width="300"/><br/>
+      <b>Quiz Q2</b>
+    </td>
+    <td align="center">
+      <img src="screenshots/9.jpg" alt="Quiz Question" width="300"/><br/>
+      <b>Quiz Q3</b>
+    </td>
+  </tr>
+</table>
+
+---
 
 <!-- Task Manager -->
-<img src="screenshots/11.jpg" alt="Task List" width="300"/>
-<img src="screenshots/12.jpg" alt="Add/Edit Task" width="300"/>
+<p><b>Task Manager</b></p>
+<table>
+  <tr>
+    <td align="center">
+      <img src="screenshots/11.jpg" alt="Task List" width="300"/><br/>
+      <b>Task List</b>
+    </td>
+    <td align="center">
+      <img src="screenshots/12.jpg" alt="Add/Edit Task" width="300"/><br/>
+      <b>Add/Edit Task</b>
+    </td>
+  </tr>
+</table>
+
+---
 
 <!-- Chat + Profile -->
-<img src="screenshots/13.jpg" alt="Chat Screen" width="300"/>
-<img src="screenshots/14.jpg" alt="Profile Screen" width="300"/>
+<p><b>Chat & Profile</b></p>
+<table>
+  <tr>
+    <td align="center">
+      <img src="screenshots/13.jpg" alt="Chat Screen" width="300"/><br/>
+      <b>Chat</b>
+    </td>
+    <td align="center">
+      <img src="screenshots/14.jpg" alt="Profile Screen" width="300"/><br/>
+      <b>Profile</b>
+    </td>
+  </tr>
+</table>
+
 
 ## 🔧 Firebase Setup
 
