@@ -22,7 +22,10 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import kotlinx.coroutines.launch
 
 @Composable
-fun OnboardingScreens(navController: NavController) {
+fun OnboardingScreens(
+    navController: NavController,
+    onFinish: () -> Unit
+) {
     val pages = listOf(
         OnboardingPage(
             "Welcome to StudySphere",
@@ -45,37 +48,33 @@ fun OnboardingScreens(navController: NavController) {
     val last = pages.lastIndex
     var interstitialAd by remember { mutableStateOf<InterstitialAd?>(null) }
     val context = LocalContext.current
-    val prefs = PreferencesManager(context)
     val coroutineScope = rememberCoroutineScope()
 
-    // 🔹 Load Interstitial Ad
     LaunchedEffect(Unit) {
         val adRequest = AdRequest.Builder().build()
         InterstitialAd.load(
             context as Activity,
-            "ca-app-pub-3940256099942544/9257395921", // test ad unit
+            "ca-app-pub-3940256099942544/1033173712", // ✅ Interstitial Test Ad ID
             adRequest,
             object : InterstitialAdLoadCallback() {
-                override fun onAdLoaded(ad: InterstitialAd) { interstitialAd = ad }
-                override fun onAdFailedToLoad(adError: LoadAdError) { interstitialAd = null }
+                override fun onAdLoaded(ad: InterstitialAd) {
+                    interstitialAd = ad
+                }
+
+                override fun onAdFailedToLoad(adError: LoadAdError) {
+                    interstitialAd = null
+                }
             }
         )
     }
+
 
     Surface(modifier = Modifier.fillMaxSize(), color = DeepGreen) {
         Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
 
             // 🔹 Skip Button
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = {
-                    coroutineScope.launch {
-                        prefs.setFirstLaunchCompleted()
-                        navController.navigate("login") {
-                            popUpTo("onboarding") { inclusive = true }
-                            launchSingleTop = true
-                        }
-                    }
-                }) {
+                TextButton(onClick = { onFinish() }) {
                     Text("Skip", color = Color(0xFFD1D5DB))
                 }
             }
@@ -108,29 +107,25 @@ fun OnboardingScreens(navController: NavController) {
                             index++
                         } else {
                             coroutineScope.launch {
-                                prefs.setFirstLaunchCompleted()
-                                val navigateToLogin = {
-                                    navController.navigate("login") {
-                                        popUpTo("onboarding") { inclusive = true }
-                                    }
-                                }
-
+                                val navigateToLogin = { onFinish() }
                                 if (interstitialAd != null) {
                                     interstitialAd?.fullScreenContentCallback =
                                         object : FullScreenContentCallback() {
                                             override fun onAdDismissedFullScreenContent() {
-                                                navigateToLogin()
                                                 interstitialAd = null
+                                                onFinish() // ✅ Navigate after close
                                             }
 
                                             override fun onAdFailedToShowFullScreenContent(error: AdError) {
-                                                navigateToLogin()
+                                                interstitialAd = null
+                                                onFinish()
                                             }
                                         }
                                     interstitialAd?.show(context as Activity)
                                 } else {
-                                    navigateToLogin()
+                                    onFinish()
                                 }
+
                             }
                         }
                     },

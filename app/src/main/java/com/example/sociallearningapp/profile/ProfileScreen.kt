@@ -4,28 +4,21 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.rounded.ArrowBack
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
+import androidx. compose. foundation. BorderStroke
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx. compose. foundation. shape. RoundedCornerShape
-import androidx. compose. ui. graphics. Color
-import androidx. compose. foundation. BorderStroke
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.border
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import androidx. compose. ui. text. font. FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.sociallearningapp.R
 import com.example.sociallearningapp.ui.viewmodel.ProfileViewModel
 
 @Composable
@@ -42,6 +35,7 @@ fun ProfileScreen(
 
     val colors = MaterialTheme.colorScheme
     var showLogoutDialog by remember { mutableStateOf(false) }
+    var showEditDialog by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -72,7 +66,15 @@ fun ProfileScreen(
         Text(email, fontSize = 16.sp, color = colors.onBackground.copy(alpha = 0.8f))
 
         Spacer(modifier = Modifier.height(28.dp))
+        Button(
+            onClick = { showEditDialog = true },
+            colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
+            modifier = Modifier.wrapContentWidth()
+        ) {
+            Text("Edit Profile", color = Color.White, fontWeight = FontWeight.Bold)
+        }
 
+        Spacer(modifier = Modifier.height(16.dp))
         // Profile cards
         Card(
             modifier = Modifier
@@ -93,6 +95,7 @@ fun ProfileScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
+        // Quiz history button
         Button(
             onClick = { navController.navigate("quiz_history") },
             colors = ButtonDefaults.buttonColors(containerColor = colors.primary),
@@ -101,7 +104,9 @@ fun ProfileScreen(
             Text("Quiz History", color = colors.onPrimary, fontWeight = FontWeight.Bold)
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+
+
 
         // Logout button
         Button(
@@ -120,7 +125,7 @@ fun ProfileScreen(
                 text = { Text("Are you sure you want to logout?") },
                 confirmButton = {
                     TextButton(onClick = {
-                        viewModel.logout() // call logout logic in your ViewModel
+                        viewModel.logout()
                         showLogoutDialog = false
                         onLogout()
                     }) {
@@ -134,10 +139,50 @@ fun ProfileScreen(
                 }
             )
         }
+
+        // Edit profile dialog
+        if (showEditDialog) {
+            var newName by remember { mutableStateOf(username) }
+            var newEmail by remember { mutableStateOf(email) }
+
+            AlertDialog(
+                onDismissRequest = { showEditDialog = false },
+                title = { Text("Edit Profile") },
+                text = {
+                    Column {
+                        OutlinedTextField(
+                            value = newName,
+                            onValueChange = { newName = it },
+                            label = { Text("Username") },
+                            singleLine = true
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        OutlinedTextField(
+                            value = newEmail,
+                            onValueChange = { newEmail = it },
+                            label = { Text("Email") },
+                            singleLine = true
+                        )
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        viewModel.updateUserProfile(newName, newEmail)
+                        showEditDialog = false
+                    }) {
+                        Text("Save", color = colors.primary)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showEditDialog = false }) {
+                        Text("Cancel")
+                    }
+                }
+            )
+        }
     }
 }
 
-// Card style row
 @Composable
 fun ProfileItemCard(title: String, value: String, colors: ColorScheme) {
     Row(
@@ -151,4 +196,3 @@ fun ProfileItemCard(title: String, value: String, colors: ColorScheme) {
         Text(value, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
     }
 }
-

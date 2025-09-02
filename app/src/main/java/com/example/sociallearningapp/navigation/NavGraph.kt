@@ -9,6 +9,7 @@ import androidx.navigation.navArgument
 import com.example.sociallearningapp.auth.LoginScreen
 import com.example.sociallearningapp.auth.RegisterScreen
 import com.example.sociallearningapp.chat.ChatScreen
+import kotlinx. coroutines. launch
 import com.example.sociallearningapp.profile.ProfileScreen
 import com.example.sociallearningapp.home.HomeScreen
 import com.example.sociallearningapp.onboarding.OnboardingScreens
@@ -19,9 +20,6 @@ import com.example.sociallearningapp.tasks.TaskScreen
 import com.example.sociallearningapp.ui.viewmodel.TaskViewModel
 import com.google.firebase.auth.FirebaseAuth
 import com.example.sociallearningapp.onboarding.PreferencesManager
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.Modifier
 import kotlinx.coroutines.delay
 import com.example.sociallearningapp.splash.SplashScreen
 
@@ -29,40 +27,61 @@ import com.example.sociallearningapp.splash.SplashScreen
 fun NavGraph(navController: NavHostController) {
     val context = LocalContext.current
     val prefs = PreferencesManager(context)
+    val scope = rememberCoroutineScope()
 
-    val isFirstLaunchState = prefs.isFirstLaunch.collectAsState(initial = null)
-    val isFirstLaunch = isFirstLaunchState.value
+    val isFirstLaunch by prefs.isFirstLaunch.collectAsState(initial = null)
     val currentUser = FirebaseAuth.getInstance().currentUser
 
     NavHost(navController = navController, startDestination = "splash") {
 
+        // 🔹 Splash Screen
         composable("splash") {
             SplashScreen()
-            LaunchedEffect(Unit) {
-                delay(1000)
-                val nextRoute = when {
-                    isFirstLaunch == null -> "login" // fallback
-                    isFirstLaunch -> "onboarding"
-                    currentUser != null -> "home"
-                    else -> "login"
-                }
-                navController.navigate(nextRoute) {
-                    popUpTo("splash") { inclusive = true }
+            LaunchedEffect(isFirstLaunch) {
+                if (isFirstLaunch != null) {
+                    delay(2000) // splash delay
+                    val nextRoute = when {
+                        isFirstLaunch == true -> "onboarding"
+                        currentUser != null -> "home"
+                        else -> "login"
+                    }
+                    navController.navigate(nextRoute) {
+                        popUpTo("splash") { inclusive = true }
+                    }
                 }
             }
         }
 
-        composable("onboarding") { OnboardingScreens(navController) }
+        // 🔹 Onboarding
+        composable("onboarding") {
+            OnboardingScreens(
+                navController = navController,
+                onFinish = {
+                    scope.launch {
+                        prefs.setFirstLaunchCompleted()
+                    }
+                    navController.navigate("login") {
+                        popUpTo("onboarding") { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        // 🔹 Auth Screens
         composable("login") { LoginScreen(navController) }
         composable("register") { RegisterScreen(navController) }
+
+        // 🔹 Home
         composable("home") { HomeScreen(navController) }
 
+        // 🔹 Quiz
         composable("quiz") { QuizScreen(navController, viewModel()) }
         composable("quiz_history") {
             QuizHistoryScreen(viewModel(), onBack = { navController.popBackStack() })
         }
-        composable("tasks") { TaskScreen(navController, viewModel()) }
 
+        // 🔹 Tasks
+        composable("tasks") { TaskScreen(navController, viewModel()) }
         composable(
             "task_editor/{taskId}",
             arguments = listOf(navArgument("taskId") { defaultValue = "new" })
@@ -81,12 +100,14 @@ fun NavGraph(navController: NavHostController) {
             )
         }
 
+        // 🔹 Chat
         composable("chat") {
             val currentUserChat = FirebaseAuth.getInstance().currentUser
             val userId = currentUserChat?.uid ?: "anonymous"
             ChatScreen(navController = navController, userId = userId)
         }
 
+        // 🔹 Profile
         composable("profile") {
             ProfileScreen(
                 navController = navController,

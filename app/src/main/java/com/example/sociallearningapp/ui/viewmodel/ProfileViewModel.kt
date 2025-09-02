@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.sociallearningapp.data.repository.QuizRepository
 import com.example.sociallearningapp.data.repository.TaskRepository
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.UserProfileChangeRequest
 import com.google.firebase.database.FirebaseDatabase
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -24,7 +25,6 @@ class ProfileViewModel(
     private val _email = MutableStateFlow(auth.currentUser?.email ?: "Not available")
     val email: StateFlow<String> = _email.asStateFlow()
 
-    // 🔹 Quiz + Task counts
     private val _quizHistoryCount = MutableStateFlow(0)
     val quizHistoryCount: StateFlow<Int> = _quizHistoryCount.asStateFlow()
 
@@ -34,7 +34,6 @@ class ProfileViewModel(
     init {
         val uid = auth.currentUser?.uid
         if (uid != null) {
-            // ✅ Observe user name from database
             viewModelScope.launch {
                 database.getReference("users").child(uid).get().addOnSuccessListener { snapshot ->
                     val name = snapshot.child("name").getValue(String::class.java)
@@ -42,7 +41,6 @@ class ProfileViewModel(
                         _name.value = name
                     }
                 }
-                // ✅ Observe quiz results in real time
                 quizRepository.observeQuizResults(uid).collect { results ->
                     _quizHistoryCount.value = results.size
                     if (results.isNotEmpty()) {
@@ -55,7 +53,6 @@ class ProfileViewModel(
             }
         }
 
-        // ✅ Observe tasks in real time
         viewModelScope.launch {
             taskRepository.tasks.collect { tasks ->
                 _taskCount.value = tasks.size
@@ -63,16 +60,38 @@ class ProfileViewModel(
         }
     }
 
-    // Optional: Refresh profile info manually
-    fun refreshProfile() {
-        _name.value = auth.currentUser?.displayName ?: "Not available"
-        _email.value = auth.currentUser?.email ?: "Not available"
+    // ✅ Update profile (Auth + Realtime DB)
+    fun updateUserProfile(newName: String, newEmail: String) {
+        val user = auth.currentUser
+        val uid = user?.uid ?: return
+
+        // Update email in FirebaseAuth
+        user.updateEmail(newEmail).addOnCompleteListener {
+            if (it.isSuccessful) {
+                _email.value = newEmail
+            }
+        }
+
+        // Update display name in FirebaseAuth
+        val profileUpdates = UserProfileChangeRequest.Builder()
+            .setDisplayName(newName)
+            .build()
+        user.updateProfile(profileUpdates).addOnCompleteListener {
+            if (it.isSuccessful) {
+                _name.value = newName
+            }
+        }
+
+        // Update in Realtime Database
+        val updates = mapOf(
+            "name" to newName,
+            "email" to newEmail
+        )
+        database.getReference("users").child(uid).updateChildren(updates)
     }
 
-    // ✅ Logout function
     fun logout() {
         auth.signOut()
-        // Reset profile state
         _name.value = "User"
         _email.value = "Not available"
         _bestScore.value = "0/0"
