@@ -56,21 +56,33 @@ A modern **Social Learning App** built with **Jetpack Compose, Firebase, and AdM
 ---
 
 ## 📸 Screenshots
-![App Logo](screenshots/Capture.PNG)
-![Splash Screen](screenshots/0.jpg)
-![Onboarding Welcome](screenshots/1.jpg)
-![Onboarding Features](screenshots/2.jpg)
-![Onboarding Privacy & Terms](screenshots/3.jpg)
-![Login Screen](screenshots/4.jpg)
-![Register Screen](screenshots/5.jpg)
-![Home Screen (Tabs)](screenshots/6.jpg)
-![Quiz Question](screenshots/7.jpg)
-![Quiz Question](screenshots/8.jpg)
-![Quiz Question](screenshots/9.jpg)
-![Task List](screenshots/11.jpg)
-![Add/Edit Task](screenshots/12.jpg)
-![Chat Screen](screenshots/13.jpg)
-![Profile Screen](screenshots/14.jpg)
+<img src="screenshots/Capture.PNG" alt="App Logo" width="120"/>
+
+<!-- Splash Screen -->
+<img src="screenshots/0.jpg" alt="Splash Screen" width="300"/>
+
+<!-- Onboarding Screens -->
+<img src="screenshots/1.jpg" alt="Onboarding Welcome" width="300"/>
+<img src="screenshots/2.jpg" alt="Onboarding Features" width="300"/>
+<img src="screenshots/3.jpg" alt="Onboarding Privacy & Terms" width="300"/>
+
+<!-- Auth Screens -->
+<img src="screenshots/4.jpg" alt="Login Screen" width="300"/>
+<img src="screenshots/5.jpg" alt="Register Screen" width="300"/>
+
+<!-- Home + Quiz -->
+<img src="screenshots/6.jpg" alt="Home Screen (Tabs)" width="300"/>
+<img src="screenshots/7.jpg" alt="Quiz Question" width="300"/>
+<img src="screenshots/8.jpg" alt="Quiz Question" width="300"/>
+<img src="screenshots/9.jpg" alt="Quiz Question" width="300"/>
+
+<!-- Task Manager -->
+<img src="screenshots/11.jpg" alt="Task List" width="300"/>
+<img src="screenshots/12.jpg" alt="Add/Edit Task" width="300"/>
+
+<!-- Chat + Profile -->
+<img src="screenshots/13.jpg" alt="Chat Screen" width="300"/>
+<img src="screenshots/14.jpg" alt="Profile Screen" width="300"/>
 
 ## 🔧 Firebase Setup
 
